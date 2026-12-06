@@ -1,5 +1,5 @@
-const CACHE = "impostor-medico-v7";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
+const CACHE = "jogatinas-v8";
+const ASSETS = ["./", "./index.html", "./impostor.html", "./dark.html", "./base.css", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u)=>new Request(u,{cache:"reload"})))).then(() => self.skipWaiting()));
 });
