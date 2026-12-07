@@ -1,4 +1,4 @@
-const CACHE = "jogatinas-v9";
+const CACHE = "jogatinas-v10";
 const ASSETS = ["./", "./index.html", "./impostor.html", "./dark.html", "./base.css", "./stories.js", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u)=>new Request(u,{cache:"reload"})))).then(() => self.skipWaiting()));
