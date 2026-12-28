@@ -77,10 +77,14 @@ h1{font-size:42px;line-height:1}
 #toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--s2);border:1px solid var(--ln);padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 .th{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 14px 12px}.th button{grid-column:span 2;border:1px solid var(--ln);background:var(--s2);color:var(--mu);font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 2px;border-radius:8px}.th button:nth-child(n+4){grid-column:span 3}.th .on{background:var(--tx);color:#0C0D10}
+@keyframes ri{from{opacity:0;transform:translateY(14px)}}@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}@keyframes gl{50%{box-shadow:0 0 18px rgba(224,176,80,.55)}}
+.rw{position:relative;overflow:hidden;animation:ri .45s both}.rw .bar{position:absolute;left:0;top:0;bottom:0;background:rgba(224,176,80,.18);transition:width 1s ease;z-index:0}.rw>*:not(.bar){position:relative;z-index:1}.rw.ld{animation:ri .45s both,gl 1.6s 1s infinite;border-color:var(--gd)}.dl{animation:pop .5s .5s both}.pt.bump{animation:pop .25s}
+.spin{font:700 46px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;min-height:64px;text-align:center;margin:10px 0}.spin.pop{animation:pop .6s;color:var(--gd)}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.cf i{position:absolute;top:-14px;width:8px;height:14px;animation:fall linear forwards}.champ{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 14px}.tro{font-size:64px;animation:pop .7s}.cn{display:flex;align-items:center;gap:10px;font:700 34px 'Barlow Condensed',sans-serif;text-transform:uppercase;animation:pop .6s .3s both}
 </style>
 </head>
 <body>
-<div id="shell"><div id="top"></div><div id="prog"></div><div id="main"></div><div id="act"></div><div id="by">Desenvolvido por <a href="https://www.instagram.com/cruzavam" target="_blank" rel="noopener">@cruzavam</a> · v11</div></div>
+<div id="shell"><div id="top"></div><div id="prog"></div><div id="main"></div><div id="act"></div><div id="by">Desenvolvido por <a href="https://www.instagram.com/cruzavam" target="_blank" rel="noopener">@cruzavam</a> · v13</div></div>
 <div id="toast"></div>
 <script>
 const DES={es:{facil:"Diabetes,Hipertensión,Asma,Migraña,Anemia,Varicela,Gripe,Neumonía,Apendicitis,Conjuntivitis,Amigdalitis,Otitis,Gastritis,Bronquitis,Sarampión,Dermatitis,Insomnio,Obesidad,Alergia alimentaria,Resfriado común,Covid-19,Dengue,Malaria,Tuberculosis,Hepatitis,Cáncer,Infarto,Depresión,Ansiedad,Rubéola,Paperas,Tos ferina,Cólera,Tétanos,Rabia,VIH/Sida,Herpes,Acné,Alopecia,Hemorroides,Estreñimiento,Diarrea,Intoxicación alimentaria,Cistitis,Hernia,Fractura,Esguince,Caries,Miopía,Lumbalgia,Ciática,Colesterol alto,Gota,Hipoglucemia,Deshidratación,Insolación,Mononucleosis,Zika,Polio,Derrame cerebral",
@@ -118,7 +122,7 @@ const bean=(c,z=40)=>`<svg width="${z}" height="${z*1.1}" viewBox="0 0 40 44" st
 const $=id=>document.getElementById(id);
 const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
 const KEY="impmed2";
-let s={th:"med",ph:"setup",n:10,k:1,lv:"todas",t:90,names:[],sc:[],round:0,lang:"",i:0,rv:false,dis:"",imp:[],st:0,sr:false,sec:90,run:false,rs:false,win:null,dl:[]};
+let s={th:"med",cr:6,cp:false,ph:"setup",n:10,k:1,lv:"todas",t:90,names:[],sc:[],round:0,lang:"",i:0,rv:false,dis:"",imp:[],st:0,sr:false,sec:90,run:false,rs:false,win:null,dl:[]};
 try{const p=JSON.parse(localStorage.getItem(KEY)||"{}");["n","k","lv","t","names","sc","round","lang","th"].forEach(x=>{if(p[x]!==undefined)s[x]=p[x]})}catch(e){}
 const maxK=()=>Math.max(1,Math.min(3,s.n-2));
 function fit(){s.names=Array.from({length:s.n},(_,i)=>s.names[i]||"");s.sc=Array.from({length:s.n},(_,i)=>s.sc[i]||0);s.k=Math.min(s.k,maxK())}
@@ -133,6 +137,14 @@ function share(){const d={title:"Impostor",text:T("sharetxt"),url:new URL("./",l
 if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(()=>toast(T("copied")));else prompt(T("copyp")+":",d.url)}
 function start(){const pool=[];if(s.th!=="med")TH[s.th].forEach((_,i)=>pool.push({l:"x",i}));else(s.lv==="todas"?["facil","intermedio","dificil"]:[s.lv]).forEach(l=>DES.es[l].forEach((_,i)=>pool.push({l,i})));s.dis=shuffle(pool)[0];s.imp=shuffle([...Array(s.n).keys()]).slice(0,s.k);s.st=Math.floor(Math.random()*s.n);
 Object.assign(s,{ph:"reveal",i:0,rv:false,sr:false,sec:s.t,run:false,rs:false,win:null,dl:[]});s.round++;clearInterval(iv);save();render()}
+const CT={pt:{comp:"Competição",rounds:"Rodadas",info:"A cada rodada um tema é sorteado e avisado antes de começar. No fim, quem tiver mais pontos vence.",start:"Começar competição",theme:"Tema sorteado",go:"Começar rodada",nextR:"Próxima rodada",final:"Resultado final",champ:"Campeão",tie:"Empate!",again:"Nova competição",pts:"pontos"},
+es:{comp:"Competición",rounds:"Rondas",info:"En cada ronda se sortea un tema y se avisa antes de empezar. Al final gana quien tenga más puntos.",start:"Empezar competición",theme:"Tema sorteado",go:"Empezar ronda",nextR:"Siguiente ronda",final:"Resultado final",champ:"Campeón",tie:"¡Empate!",again:"Nueva competición",pts:"puntos"},
+en:{comp:"Competition",rounds:"Rounds",info:"Each round a theme is drawn and announced before it starts. At the end, the highest score wins.",start:"Start competition",theme:"Drawn theme",go:"Start round",nextR:"Next round",final:"Final result",champ:"Champion",tie:"Tie!",again:"New competition",pts:"points"}};
+const C=k=>CT[s.lang||"es"][k];let AC,iv2;
+const snd=(f,d=.12,ty="sine",v=.15,t0=0)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t0;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}};
+const fan=()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>snd(f,.28,"triangle",.18,i*.14));
+function cDraw(){let c;do{c=TK[Math.floor(Math.random()*TK.length)]}while(c===s.th);s.th=c;s.ph="ann";save();render()}
+function cNext(){if(s.round>=s.cr){s.ph="final";render()}else cDraw()}
 function next(){if(s.i+1<s.n){s.i++;s.rv=false}else s.ph="ready";render()}
 function ringCol(){return s.sec<=10?"#E5484D":s.sec/s.t<.34?"#E0B050":"#ECEAE4"}
 function upd(){const t=$("tm");if(!t)return;t.textContent=fmt(s.sec);t.style.color=ringCol();const r=$("rg");r.setAttribute("stroke",ringCol());r.setAttribute("stroke-dashoffset",553*(1-s.sec/s.t))}
@@ -141,9 +153,9 @@ function tog(){if(s.sec<=0)return;s.run=!s.run;clearInterval(iv);if(s.run)iv=set
 function pick(w){s.win=w;s.dl=s.sc.map((_,i)=>w==="crew"?(s.imp.includes(i)?0:1):(s.imp.includes(i)?2:0));s.sc=s.sc.map((v,i)=>v+s.dl[i]);save();render()}
 var render=function(){
 const M=$("main"),A=$("act");
-$("top").innerHTML=`<img src="icon-192.png" alt=""><b>Impostor</b><div class="sp">${s.ph==="lang"?"":`<button class="ib" id="lg" style="font:700 14px 'Barlow Condensed',sans-serif">${(s.lang||"es").toUpperCase()}</button>`}${["reveal","ready","discussion","result"].includes(s.ph)?`<span class="chip">${T("round")} ${s.round}</span>`:""}<button class="ib" id="hm">${ic("home",16)}</button><button class="ib" id="sh">${ic("share",16)}</button></div>`;
+$("top").innerHTML=`<img src="icon-192.png" alt=""><b>Impostor</b><div class="sp">${s.ph==="lang"?"":`<button class="ib" id="lg" style="font:700 14px 'Barlow Condensed',sans-serif">${(s.lang||"es").toUpperCase()}</button>`}${["reveal","ready","discussion","result"].includes(s.ph)?`<span class="chip">${T("round")} ${s.round}${s.cp?"/"+s.cr:""}</span>`:""}<button class="ib" id="hm">${ic("home",16)}</button><button class="ib" id="sh">${ic("share",16)}</button></div>`;
 on("sh",share);on("hm",()=>{location.href="./"});on("lg",()=>{s.ph="lang";render()});document.documentElement.lang=s.lang||"es";
-const pct=(s.ph==="setup"||s.ph==="lang"||s.ph==="names")?0:s.ph==="reveal"?(s.i+(s.rv?1:0))/s.n*100:100;
+const pct=(s.ph==="setup"||s.ph==="lang"||s.ph==="names"||s.ph==="comp")?0:s.ph==="reveal"?(s.i+(s.rv?1:0))/s.n*100:100;
 $("prog").innerHTML=`<i style="width:${pct}%"></i>`;
 
 if(s.ph==="lang"){
@@ -157,14 +169,31 @@ M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">${T("game")}</
 <div class="st">${bean("#E5484D",18)}<label>${T("imps")}</label><div class="num"><button id="kd">−</button><span>${s.k}</span><button id="ki">+</button></div></div>
 <div class="st" style="border:0;padding-bottom:8px">${ic("eye")}<label>${({pt:"Tema",es:"Tema",en:"Theme"})[s.lang]}</label></div><div class="th">${TK.map((k,i)=>`<button data-th="${k}" class="${s.th===k?"on":""}">${TLB[s.lang][i]}</button>`).join("")}</div>${s.th==="med"?`<div class="st" style="border:0;padding-bottom:8px">${ic("bars")}<label>${T("diff")}</label></div><div class="seg">${Object.keys(LV).map(k=>`<button data-lv="${k}" class="${s.lv===k?"on":""}">${T(LV[k])}</button>`).join("")}</div>`:""}
 <div class="st" style="border:0;padding-bottom:8px">${ic("clock")}<label>${T("time")}</label></div><div class="seg">${[60,90,120,180].map(x=>`<button data-t="${x}" class="${s.t===x?"on":""}">${fmt(x).replace(/^0/,"")}</button>`).join("")}</div>
-</div><div class="row" style="margin-top:12px"><button class="btn gh sm" id="nms">${T("names")}</button>${any?`<button class="btn gh sm" id="rp">${T("resetp")}</button>`:""}</div></div>`;
+</div><div class="row" style="margin-top:12px"><button class="btn gh sm" id="nms">${T("names")}</button><button class="btn gh sm" id="cpb">🏆 ${C("comp")}</button>${any?`<button class="btn gh sm" id="rp">${T("resetp")}</button>`:""}</div></div>`;
 A.innerHTML=`<button class="btn" id="go">${ic("play")} ${T("play")}</button>`;
 on("nd",()=>{s.n=Math.max(4,s.n-1);fit();render()});on("ni",()=>{s.n=Math.min(14,s.n+1);fit();render()});
 on("kd",()=>{s.k=Math.max(1,s.k-1);render()});on("ki",()=>{s.k=Math.min(maxK(),s.k+1);render()});
 M.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{s.lv=b.dataset.lv;save();render()});
 M.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{s.t=+b.dataset.t;save();render()});
 on("nms",()=>{s.ph="names";render()});M.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{s.th=b.dataset.th;save();render()});
-on("rp",()=>{s.sc=s.sc.map(()=>0);s.round=0;save();render()});on("go",start);
+on("rp",()=>{s.sc=s.sc.map(()=>0);s.round=0;save();render()});on("go",()=>{s.cp=false;start()});on("cpb",()=>{s.ph="comp";render()});
+}else if(s.ph==="comp"){
+M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">🏆 ${C("comp")}</div><div class="pn"><div class="st">${ic("users")}<label>${T("players")}</label><div class="num"><button id="nd">−</button><span>${s.n}</span><button id="ni">+</button></div></div><div class="st">${bean("#E5484D",18)}<label>${T("imps")}</label><div class="num"><button id="kd">−</button><span>${s.k}</span><button id="ki">+</button></div></div><div class="st" style="border:0;padding-bottom:8px">${ic("bars")}<label>${C("rounds")}</label></div><div class="seg">${[6,8,10,12,14].map(x=>`<button data-r="${x}" class="${s.cr===x?"on":""}">${x}</button>`).join("")}</div></div><p class="mu" style="margin:12px 4px 0;font-size:14px;line-height:1.4">${C("info")}</p></div>`;
+A.innerHTML=`<button class="btn" id="go">${ic("play")} ${C("start")}</button><button class="btn gh" id="b">${T("menu")}</button>`;
+on("nd",()=>{s.n=Math.max(4,s.n-1);fit();render()});on("ni",()=>{s.n=Math.min(14,s.n+1);fit();render()});on("kd",()=>{s.k=Math.max(1,s.k-1);render()});on("ki",()=>{s.k=Math.min(maxK(),s.k+1);render()});
+M.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{s.cr=+b.dataset.r;render()});
+on("go",()=>{s.sc=s.sc.map(()=>0);s.round=0;s.cp=true;snd(660,.1);cDraw()});on("b",()=>{s.ph="setup";save();render()});
+}else if(s.ph==="ann"){
+M.innerHTML=`<div class="ct in"><div class="lb">${T("round")} ${s.round+1} / ${s.cr}</div><div class="lb" style="margin-top:6px">${C("theme")}</div><div class="spin" id="spn">?</div></div>`;
+A.innerHTML=`<button class="btn" id="go" disabled style="opacity:.4">${ic("play")} ${C("go")}</button>`;
+const ti=TK.indexOf(s.th),nz=TLB[s.lang||"es"],e=$("spn");let k=0;clearTimeout(iv2);
+const step=()=>{e.textContent=nz[k%TK.length];snd(300+(k%TK.length)*70,.05,"square",.05);if(k>=15+ti){e.classList.add("pop");[784,988,1175].forEach((f,i)=>snd(f,.3,"triangle",.14,i*.1));const g=$("go");g.disabled=false;g.style.opacity=1;on("go",start);return}k++;iv2=setTimeout(step,55+k*8)};step();
+}else if(s.ph==="final"){
+const ord=s.sc.map((v,i)=>i).sort((a,b)=>s.sc[b]-s.sc[a]),top=s.sc[ord[0]],ws=ord.filter(i=>s.sc[i]===top),mx=Math.max(1,top),md=["🥇","🥈","🥉"];
+let cf="";for(let j=0;j<70;j++)cf+=`<i style="left:${Math.random()*100}%;background:${["#E0B050","#E5484D","#6DD58C","#BFE3EF","#ECEAE4"][j%5]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s"></i>`;
+M.innerHTML=`<div class="cf">${cf}</div><div class="in"><div class="champ"><div class="tro">🏆</div><div class="lb" style="margin:0">${ws.length>1?C("tie"):C("champ")}</div>${ws.map(i=>`<div class="cn">${bean(COL[i],34)}<span>${nm(i)}</span></div>`).join("")}<div class="mu">${top} ${C("pts")}</div></div><div class="rb" style="grid-template-columns:repeat(${s.n>7?2:1},minmax(0,1fr))">${ord.map((i,r)=>`<div class="rw" style="animation-delay:${r*.08}s"><i class="bar" style="width:${s.sc[i]/mx*100}%"></i><span class="rk">${r<3?md[r]:r+1}</span>${bean(COL[i],s.n>7?22:28)}<span class="nmx">${nm(i)}</span><span class="pt">${s.sc[i]}</span></div>`).join("")}</div></div>`;
+A.innerHTML=`<button class="btn" id="a">${C("again")}</button><button class="btn gh" id="b">${T("menu")}</button>`;
+on("a",()=>{s.cp=false;s.ph="comp";render()});on("b",()=>{s.cp=false;s.ph="setup";render()});setTimeout(fan,250);
 }else if(s.ph==="names"){
 M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">${T("namesT")}</div><div class="ro">${s.names.map((n,i)=>`<div>${bean(COL[i],24)}<input data-i="${i}" value="${isDef(n)?"":n.replace(/"/g,"&quot;")}" placeholder="${T("pl")} ${i+1}" maxlength="14"></div>`).join("")}</div></div>`;
 A.innerHTML=`<button class="btn" id="a">${T("done")}</button>`;
@@ -192,10 +221,13 @@ M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">${s.k>1?T("wer
 A.innerHTML=`<button class="btn gn" id="c">${T("docswon")} · +1</button><button class="btn rd" id="m">${s.k>1?T("impswon"):T("impwon")} · +2</button>`;
 on("c",()=>pick("crew"));on("m",()=>pick("imp"));
 }else{
-const ord=s.sc.map((v,i)=>i).sort((a,b)=>s.sc[b]-s.sc[a]);
-M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">${s.win==="crew"?T("docswon"):s.k>1?T("impswon"):T("impwon")}</div><div class="rb" style="grid-template-columns:repeat(${s.n>7?2:1},minmax(0,1fr))">${ord.map((i,r)=>`<div class="rw"><span class="rk" style="${r===0?"color:var(--gd)":""}">${r+1}</span>${bean(COL[i],s.n>7?22:28)}<span class="nmx">${nm(i)}</span>${s.dl[i]?`<span class="dl">+${s.dl[i]}</span>`:""}<span class="pt">${s.sc[i]}</span></div>`).join("")}</div></div>`;
-A.innerHTML=`<button class="btn" id="a">${T("next")} ${ic("arrow")}</button><button class="btn gh" id="b">${T("menu")}</button>`;
-on("a",start);on("b",()=>{s.ph="setup";render()});
+const ord=s.sc.map((v,i)=>i).sort((a,b)=>s.sc[b]-s.sc[a]),mx=Math.max(1,...s.sc),last=s.cp&&s.round>=s.cr;
+M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">${s.win==="crew"?T("docswon"):s.k>1?T("impswon"):T("impwon")}</div><div class="rb" style="grid-template-columns:repeat(${s.n>7?2:1},minmax(0,1fr))">${ord.map((i,r)=>`<div class="rw${r===0&&s.sc[i]>0?" ld":""}" style="animation-delay:${r*.07}s"><i class="bar" style="width:${(s.sc[i]-s.dl[i])/mx*100}%"></i><span class="rk" style="${r===0?"color:var(--gd)":""}">${r===0&&s.sc[i]>0?"👑":r+1}</span>${bean(COL[i],s.n>7?22:28)}<span class="nmx">${nm(i)}</span>${s.dl[i]?`<span class="dl">+${s.dl[i]}</span>`:""}<span class="pt" data-a="${s.sc[i]-s.dl[i]}" data-b="${s.sc[i]}">${s.sc[i]-s.dl[i]}</span></div>`).join("")}</div></div>`;
+A.innerHTML=`<button class="btn" id="a">${last?C("final"):s.cp?C("nextR"):T("next")} ${ic("arrow")}</button><button class="btn gh" id="b">${T("menu")}</button>`;
+on("a",s.cp?cNext:start);on("b",()=>{s.cp=false;s.ph="setup";render()});
+setTimeout(()=>snd(523,.2,"triangle",.14),150);
+M.querySelectorAll(".rw").forEach((r,j)=>{const p=r.querySelector(".pt"),a=+p.dataset.a,b=+p.dataset.b,bar=r.querySelector(".bar");setTimeout(()=>{bar.style.width=(b/mx*100)+"%";let v=a;if(b>a){const id=setInterval(()=>{v++;p.textContent=v;p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump");snd(480+v*45,.09,"triangle",.11);if(v>=b)clearInterval(id)},240)}},500+j*110)});
+on("b",()=>{s.cp=false;s.ph="setup";render()});
 }}
 }
 function fitScreen(){const M=$("main"),f=$("fit");if(!f)return;f.style.zoom=1;f.style.width="100%";f.style.minHeight="0";
