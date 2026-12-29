@@ -81,10 +81,11 @@ h1{font-size:42px;line-height:1}
 .rw{position:relative;overflow:hidden;animation:ri .45s both}.rw .bar{position:absolute;left:0;top:0;bottom:0;background:rgba(224,176,80,.18);transition:width 1s ease;z-index:0}.rw>*:not(.bar){position:relative;z-index:1}.rw.ld{animation:ri .45s both,gl 1.6s 1s infinite;border-color:var(--gd)}.dl{animation:pop .5s .5s both}.pt.bump{animation:pop .25s}
 .spin{font:700 46px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;min-height:64px;text-align:center;margin:10px 0}.spin.pop{animation:pop .6s;color:var(--gd)}
 .cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.cf i{position:absolute;top:-14px;width:8px;height:14px;animation:fall linear forwards}.champ{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 14px}.tro{font-size:64px;animation:pop .7s}.cn{display:flex;align-items:center;gap:10px;font:700 34px 'Barlow Condensed',sans-serif;text-transform:uppercase;animation:pop .6s .3s both}
+.row .sm{min-width:0;padding:0 4px;font-size:16px;letter-spacing:.04em}
 </style>
 </head>
 <body>
-<div id="shell"><div id="top"></div><div id="prog"></div><div id="main"></div><div id="act"></div><div id="by">Desenvolvido por <a href="https://www.instagram.com/cruzavam" target="_blank" rel="noopener">@cruzavam</a> · v13</div></div>
+<div id="shell"><div id="top"></div><div id="prog"></div><div id="main"></div><div id="act"></div><div id="by">Desenvolvido por <a href="https://www.instagram.com/cruzavam" target="_blank" rel="noopener">@cruzavam</a> · v14</div></div>
 <div id="toast"></div>
 <script>
 const DES={es:{facil:"Diabetes,Hipertensión,Asma,Migraña,Anemia,Varicela,Gripe,Neumonía,Apendicitis,Conjuntivitis,Amigdalitis,Otitis,Gastritis,Bronquitis,Sarampión,Dermatitis,Insomnio,Obesidad,Alergia alimentaria,Resfriado común,Covid-19,Dengue,Malaria,Tuberculosis,Hepatitis,Cáncer,Infarto,Depresión,Ansiedad,Rubéola,Paperas,Tos ferina,Cólera,Tétanos,Rabia,VIH/Sida,Herpes,Acné,Alopecia,Hemorroides,Estreñimiento,Diarrea,Intoxicación alimentaria,Cistitis,Hernia,Fractura,Esguince,Caries,Miopía,Lumbalgia,Ciática,Colesterol alto,Gota,Hipoglucemia,Deshidratación,Insolación,Mononucleosis,Zika,Polio,Derrame cerebral",
@@ -169,20 +170,20 @@ M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">${T("game")}</
 <div class="st">${bean("#E5484D",18)}<label>${T("imps")}</label><div class="num"><button id="kd">−</button><span>${s.k}</span><button id="ki">+</button></div></div>
 <div class="st" style="border:0;padding-bottom:8px">${ic("eye")}<label>${({pt:"Tema",es:"Tema",en:"Theme"})[s.lang]}</label></div><div class="th">${TK.map((k,i)=>`<button data-th="${k}" class="${s.th===k?"on":""}">${TLB[s.lang][i]}</button>`).join("")}</div>${s.th==="med"?`<div class="st" style="border:0;padding-bottom:8px">${ic("bars")}<label>${T("diff")}</label></div><div class="seg">${Object.keys(LV).map(k=>`<button data-lv="${k}" class="${s.lv===k?"on":""}">${T(LV[k])}</button>`).join("")}</div>`:""}
 <div class="st" style="border:0;padding-bottom:8px">${ic("clock")}<label>${T("time")}</label></div><div class="seg">${[60,90,120,180].map(x=>`<button data-t="${x}" class="${s.t===x?"on":""}">${fmt(x).replace(/^0/,"")}</button>`).join("")}</div>
-</div><div class="row" style="margin-top:12px"><button class="btn gh sm" id="nms">${T("names")}</button><button class="btn gh sm" id="cpb">🏆 ${C("comp")}</button>${any?`<button class="btn gh sm" id="rp">${T("resetp")}</button>`:""}</div></div>`;
+</div><div class="row" style="margin-top:12px"><button class="btn gh sm" id="nms">${T("names")}</button><button class="btn gh sm" id="cpb">${C("comp")}</button>${any?`<button class="btn gh sm" id="rp">${T("resetp")}</button>`:""}</div></div>`;
 A.innerHTML=`<button class="btn" id="go">${ic("play")} ${T("play")}</button>`;
 on("nd",()=>{s.n=Math.max(4,s.n-1);fit();render()});on("ni",()=>{s.n=Math.min(14,s.n+1);fit();render()});
 on("kd",()=>{s.k=Math.max(1,s.k-1);render()});on("ki",()=>{s.k=Math.min(maxK(),s.k+1);render()});
 M.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{s.lv=b.dataset.lv;save();render()});
 M.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{s.t=+b.dataset.t;save();render()});
-on("nms",()=>{s.ph="names";render()});M.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{s.th=b.dataset.th;save();render()});
+on("nms",()=>{s.bk="setup";s.ph="names";render()});M.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{s.th=b.dataset.th;save();render()});
 on("rp",()=>{s.sc=s.sc.map(()=>0);s.round=0;save();render()});on("go",()=>{s.cp=false;start()});on("cpb",()=>{s.ph="comp";render()});
 }else if(s.ph==="comp"){
-M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">🏆 ${C("comp")}</div><div class="pn"><div class="st">${ic("users")}<label>${T("players")}</label><div class="num"><button id="nd">−</button><span>${s.n}</span><button id="ni">+</button></div></div><div class="st">${bean("#E5484D",18)}<label>${T("imps")}</label><div class="num"><button id="kd">−</button><span>${s.k}</span><button id="ki">+</button></div></div><div class="st" style="border:0;padding-bottom:8px">${ic("bars")}<label>${C("rounds")}</label></div><div class="seg">${[6,8,10,12,14].map(x=>`<button data-r="${x}" class="${s.cr===x?"on":""}">${x}</button>`).join("")}</div></div><p class="mu" style="margin:12px 4px 0;font-size:14px;line-height:1.4">${C("info")}</p></div>`;
+M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">${C("comp")}</div><div class="pn"><div class="st">${ic("users")}<label>${T("players")}</label><div class="num"><button id="nd">−</button><span>${s.n}</span><button id="ni">+</button></div></div><div class="st">${bean("#E5484D",18)}<label>${T("imps")}</label><div class="num"><button id="kd">−</button><span>${s.k}</span><button id="ki">+</button></div></div><div class="st" style="border:0;padding-bottom:8px">${ic("bars")}<label>${C("rounds")}</label></div><div class="seg">${[6,8,10,12,14].map(x=>`<button data-r="${x}" class="${s.cr===x?"on":""}">${x}</button>`).join("")}</div></div><div class="row" style="margin-top:12px"><button class="btn gh sm" id="nms">${T("names")}</button></div><p class="mu" style="margin:12px 4px 0;font-size:14px;line-height:1.4">${C("info")}</p></div>`;
 A.innerHTML=`<button class="btn" id="go">${ic("play")} ${C("start")}</button><button class="btn gh" id="b">${T("menu")}</button>`;
 on("nd",()=>{s.n=Math.max(4,s.n-1);fit();render()});on("ni",()=>{s.n=Math.min(14,s.n+1);fit();render()});on("kd",()=>{s.k=Math.max(1,s.k-1);render()});on("ki",()=>{s.k=Math.min(maxK(),s.k+1);render()});
 M.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{s.cr=+b.dataset.r;render()});
-on("go",()=>{s.sc=s.sc.map(()=>0);s.round=0;s.cp=true;snd(660,.1);cDraw()});on("b",()=>{s.ph="setup";save();render()});
+on("nms",()=>{s.bk="comp";s.ph="names";render()});on("go",()=>{s.sc=s.sc.map(()=>0);s.round=0;s.cp=true;snd(660,.1);cDraw()});on("b",()=>{s.ph="setup";save();render()});
 }else if(s.ph==="ann"){
 M.innerHTML=`<div class="ct in"><div class="lb">${T("round")} ${s.round+1} / ${s.cr}</div><div class="lb" style="margin-top:6px">${C("theme")}</div><div class="spin" id="spn">?</div></div>`;
 A.innerHTML=`<button class="btn" id="go" disabled style="opacity:.4">${ic("play")} ${C("go")}</button>`;
@@ -197,7 +198,7 @@ on("a",()=>{s.cp=false;s.ph="comp";render()});on("b",()=>{s.cp=false;s.ph="setup
 }else if(s.ph==="names"){
 M.innerHTML=`<div class="in"><div class="lb" style="margin-top:0">${T("namesT")}</div><div class="ro">${s.names.map((n,i)=>`<div>${bean(COL[i],24)}<input data-i="${i}" value="${isDef(n)?"":n.replace(/"/g,"&quot;")}" placeholder="${T("pl")} ${i+1}" maxlength="14"></div>`).join("")}</div></div>`;
 A.innerHTML=`<button class="btn" id="a">${T("done")}</button>`;
-M.querySelectorAll("input").forEach(e=>e.oninput=()=>{s.names[+e.dataset.i]=e.value;save()});on("a",()=>{s.ph="setup";render()});
+M.querySelectorAll("input").forEach(e=>e.oninput=()=>{s.names[+e.dataset.i]=e.value;save()});on("a",()=>{s.ph=s.bk||"setup";s.bk="";render()});
 }else if(s.ph==="reveal"){
 const imp=s.imp.includes(s.i);
 M.innerHTML=`<div class="ct in"><div class="lb">${T("pl")} ${s.i+1} ${T("of")} ${s.n}</div>${bean(COL[s.i],96)}<h1>${nm(s.i)}</h1>${!s.rv?`<p class="mu">${T("pass").replace("{x}",nm(s.i))}</p>`:imp?`<div class="card imp"><span class="tg r">${T("imp")}</span><div class="big">${T("nodiag")}</div><p>${T("impnote")}</p></div>`:`<div class="card"><span class="tg">${T("doc")}</span><div class="big">${DN()}</div><p>${T("docnote")}</p></div>`}</div>`;
